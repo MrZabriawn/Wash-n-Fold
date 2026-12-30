@@ -96,13 +96,30 @@ smsBoxes.forEach((box) => {
     });
 });
 
-// Form Submit Handling
-form.addEventListener('submit', (e) => {
-    const company = form.querySelector('[name="company"]').value;
-    if (company) {
-        e.preventDefault();
-        alert('Spam detected.');
-        return;
+// Form Submit Handling: saves the order to the Google Sheet, then shows the thank-you page
+const orderError = document.getElementById('orderError');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+
+    const buttonHtml = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    orderError.classList.add('hidden');
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new URLSearchParams(new FormData(form))
+        });
+        const result = await response.json();
+        if (!result.ok) throw new Error(result.error);
+        window.location.href = 'thanks.html';
+    } catch (err) {
+        orderError.textContent = 'Sorry, we could not confirm your order went through. Please call or text (724) 800-0295.';
+        orderError.classList.remove('hidden');
+        submitBtn.innerHTML = buttonHtml;
+        submitBtn.disabled = false;
     }
 });
 

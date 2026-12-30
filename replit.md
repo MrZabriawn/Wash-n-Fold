@@ -44,7 +44,7 @@ Preferred communication style: Simple, everyday language.
 ## External Dependencies
 
 ### Third-Party Services
-- **FormSubmit.co**: Email relay service for form submissions (sends to aliquippawashnfold@gmail.com)
+- **Google Apps Script**: Saves form orders to a Google Sheet and emails aliquippawashnfold@gmail.com
 - **Google Fonts**: Outfit font family loaded via CDN
 - **Tailwind CDN**: Used in static HTML pages for utility-first styling
 
