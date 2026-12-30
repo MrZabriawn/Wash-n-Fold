@@ -87,6 +87,15 @@ function updateFeatureUI() {
     }
 }
 
+// SMS consent: only one of Yes / No can be checked
+const smsBoxes = form.querySelectorAll('[name="sms_consent"]');
+smsBoxes.forEach((box) => {
+    box.addEventListener('change', () => {
+        if (!box.checked) return;
+        smsBoxes.forEach((other) => { if (other !== box) other.checked = false; });
+    });
+});
+
 // Form Submit Handling
 form.addEventListener('submit', (e) => {
     const company = form.querySelector('[name="company"]').value;

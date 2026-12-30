@@ -47,3 +47,20 @@ input[type="checkbox"] {
 ::-webkit-scrollbar-thumb:hover {
     background: #bbb;
 }
+
+/* Collapsible FAQ */
+.faq summary {
+    list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-icon {
+    transition: transform 0.2s;
+}
+
+.faq[open] .faq-icon {
+    transform: rotate(45deg);
+}
