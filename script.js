@@ -98,26 +98,39 @@ smsBoxes.forEach((box) => {
 
 // Form Submit Handling: saves the order to the Google Sheet, then shows the thank-you page
 const orderError = document.getElementById('orderError');
+const pageOpenedAt = Date.now();
+
+function showOrderError(message) {
+    orderError.textContent = message;
+    orderError.classList.remove('hidden');
+}
+
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (submitBtn.disabled) return;
+
+    const phone = form.querySelector('[name="phone"]').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    if (!/^[2-9]\d\d[2-9]\d{6}$/.test(phone)) return showOrderError('Please enter a 10-digit phone number, including area code.');
+    if (distanceSelect.value === 'outside') return showOrderError('Sorry, we only pick up and deliver within Beaver County.');
 
     const buttonHtml = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
     orderError.classList.add('hidden');
 
+    const body = new URLSearchParams(new FormData(form));
+    body.set('form_seconds', Math.round((Date.now() - pageOpenedAt) / 1000));
+
     try {
         const response = await fetch(form.action, {
             method: 'POST',
-            body: new URLSearchParams(new FormData(form))
+            body
         });
         const result = await response.json();
         if (!result.ok) throw new Error(result.error);
         window.location.href = 'thanks.html';
     } catch (err) {
-        orderError.textContent = 'Sorry, we could not confirm your order went through. Please call or text (724) 800-0295.';
-        orderError.classList.remove('hidden');
+        showOrderError('Sorry, we could not confirm your order went through. Please call or text (724) 800-0295.');
         submitBtn.innerHTML = buttonHtml;
         submitBtn.disabled = false;
     }
